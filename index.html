@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buck Irony & The Bucket of Truth | Political Folk Music</title>
+<meta name="description" content="Political folk music for the Middle 70%. Buck Irony's Rally for Truth album — confronting manufactured division one song at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #1a120a;
+    --paper: #f0e6d0;
+    --paper-dark: #e0d0b0;
+    --rust: #9e3a1a;
+    --rust-light: #c04a22;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --faded: #7a6a55;
+    --cream: #faf5eb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 48px;
+    overflow: hidden;
+    background: linear-gradient(175deg, #1a120a 0%, #2d1f0e 45%, #4a2e12 70%, #6b3d18 100%);
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.45;
+    mix-blend-mode: luminosity;
+    filter: contrast(1.1) sepia(0.4);
+  }
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 0%, transparent 40%, rgba(26,18,10,0.5) 100%),
+      linear-gradient(to bottom, transparent 40%, rgba(26,18,10,0.95) 100%);
+  }
+
+  .hero-stamp {
+    position: absolute;
+    top: 28px;
+    right: 24px;
+    width: 72px;
+    height: 72px;
+    border: 3px solid var(--rust);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Special Elite', monospace;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rust);
+    opacity: 0.8;
+    transform: rotate(12deg);
+    line-height: 1.4;
+    padding: 4px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+    animation: fadeUp 1s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(44px, 11vw, 88px);
+    font-weight: 900;
+    line-height: 0.92;
+    color: var(--cream);
+    text-shadow: 3px 4px 0 rgba(0,0,0,0.6);
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-family: 'Special Elite', monospace;
+    font-size: clamp(11px, 2.8vw, 14px);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--paper-dark);
+    margin-bottom: 28px;
+    opacity: 0.85;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 28px;
+    color: var(--rust);
+    opacity: 0.7;
+  }
+  .hero-divider span { font-size: 18px; }
+  .hero-divider::before,
+  .hero-divider::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .hero-tagline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(14px, 3.5vw, 18px);
+    color: var(--paper);
+    opacity: 0.75;
+    margin-bottom: 36px;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--rust);
+    color: var(--cream);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .btn-primary:hover {
+    background: var(--rust-light);
+    transform: translate(-1px,-1px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--paper);
+    border: 1.5px solid rgba(240,230,208,0.4);
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.4;
+    animation: pulse 2.5s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 0.35; transform: translateX(-50%) translateY(0); }
+    50%      { opacity: 0.6;  transform: translateX(-50%) translateY(4px); }
+  }
+  .scroll-hint span {
+    font-family: 'Special Elite', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--paper);
+  }
+  .scroll-arrow {
+    width: 16px; height: 16px;
+    border-right: 2px solid var(--paper);
+    border-bottom: 2px solid var(--paper);
+    transform: rotate(45deg);
+  }
+
+  /* ── SECTION SHELL ── */
+  section { position: relative; }
+
+  .section-header {
+    text-align: center;
+    padding: 60px 24px 8px;
+  }
+
+  .section-label {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 7vw, 44px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .ruled-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .ruled-line::before, .ruled-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--faded);
+    opacity: 0.35;
+  }
+  .ruled-dot { width: 5px; height: 5px; background: var(--rust); border-radius: 50%; }
+
+  /* ── MANIFESTO BAND ── */
+  .manifesto {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 52px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .manifesto::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 240px;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .manifesto p {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(16px, 4vw, 22px);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 20px;
+    opacity: 0.9;
+  }
+  .manifesto-sig {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.8;
+  }
+
+  /* ── SONGS ── */
+  .songs-section {
+    padding: 0 0 60px;
+    background: var(--cream);
+  }
+
+  .songs-scroll {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    padding: 28px 2px 2px;
+  }
+
+  @media (min-width: 640px) {
+    .songs-scroll { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .song-card {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--ink);
+  }
+
+  .song-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.3s ease;
+    opacity: 0.8;
+    filter: sepia(0.3) contrast(1.05);
+  }
+
+  .song-card:hover img,
+  .song-card.active img {
+    transform: scale(1.05);
+    opacity: 0.35;
+  }
+
+  .song-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,18,10,0.92) 0%, rgba(26,18,10,0.1) 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px 14px;
+    transition: background 0.3s ease;
+  }
+
+  .song-card:hover .song-card-overlay,
+  .song-card.active .song-card-overlay {
+    background: rgba(26,18,10,0.88);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .song-num {
+    font-family: 'Special Elite', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--rust);
+    margin-bottom: 4px;
+    transition: all 0.2s;
+  }
+
+  .song-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(13px, 3vw, 16px);
+    color: var(--cream);
+    line-height: 1.2;
+    transition: all 0.2s;
+  }
+
+  .song-feat {
+    font-family: 'Special Elite', monospace;
+    font-size: 9px;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-top: 3px;
+    opacity: 0.9;
+  }
+
+  .song-links {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 0 4px;
+  }
+
+  .song-card:hover .song-links,
+  .song-card.active .song-links { display: flex; }
+  .song-card:hover .song-num,
+  .song-card.active .song-num { display: none; }
+
+  .song-link {
+    display: block;
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    padding: 8px 10px;
+    border: 1px solid rgba(240,230,208,0.25);
+    text-align: center;
+    transition: all 0.15s ease;
+    line-height: 1.2;
+  }
+  .song-link:hover {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: var(--cream);
+  }
+  .song-link.yt { border-color: rgba(255,80,0,0.4); }
+  .song-link.sp { border-color: rgba(30,215,96,0.4); }
+  .song-link.am { border-color: rgba(252,60,68,0.4); }
+  .song-link.az { border-color: rgba(255,153,0,0.4); }
+
+  /* ── BAND ── */
+  .band-section {
+    background: var(--ink);
+    padding: 60px 0 60px;
+  }
+
+  .band-section .section-title { color: var(--cream); }
+  .band-section .section-label { color: var(--gold-light); }
+
+  .band-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 32px;
+  }
+
+  @media (min-width: 540px) {
+    .band-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .band-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: #111;
+    cursor: pointer;
+  }
+
+  .band-card:first-child {
+    grid-column: span 2;
+    aspect-ratio: 2/1;
+  }
+
+  @media (min-width: 540px) {
+    .band-card:first-child {
+      grid-column: span 1;
+      aspect-ratio: 3/4;
+    }
+  }
+
+  .band-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(0.4) sepia(0.25) contrast(1.1);
+    transition: filter 0.4s ease, transform 0.5s ease;
+  }
+
+  .band-card:hover img {
+    filter: grayscale(0) sepia(0.1);
+    transform: scale(1.04);
+  }
+
+  .band-card-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(10,6,2,0.96) 0%, transparent 100%);
+    padding: 40px 16px 16px;
+  }
+
+  .band-member-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(15px, 3.5vw, 18px);
+    color: var(--cream);
+    line-height: 1.1;
+  }
+
+  .band-member-role {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .band-member-bio {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: var(--paper);
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.3s ease, max-height 0.3s ease, margin-top 0.3s ease;
+    line-height: 1.5;
+    margin-top: 0;
+  }
+
+  .band-card:hover .band-member-bio {
+    opacity: 0.75;
+    max-height: 80px;
+    margin-top: 8px;
+  }
+
+  /* ── STREAMING ── */
+  .streaming-section {
+    background: var(--paper-dark);
+    padding: 52px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(122,106,85,0.2);
+    border-bottom: 1px solid rgba(122,106,85,0.2);
+  }
+
+  .streaming-label {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--faded);
+    margin-bottom: 28px;
+    display: block;
+  }
+
+  .streaming-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .stream-btn {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--ink);
+    border: 1.5px solid var(--faded);
+    background: transparent;
+    transition: all 0.2s ease;
+    opacity: 0.8;
+  }
+  .stream-btn:hover {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+    opacity: 1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0e0906;
+    color: var(--faded);
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--cream);
+    opacity: 0.6;
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.4;
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .footer-links a {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--faded);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .footer-links a:hover { opacity: 1; color: var(--gold-light); }
+
+  .footer-copy {
+    font-family: 'Special Elite', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    opacity: 0.3;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: linear-gradient(to bottom, rgba(14,9,6,0.8) 0%, transparent 100%);
+    backdrop-filter: blur(0);
+    pointer-events: none;
+  }
+
+  nav .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cream);
+    opacity: 0.85;
+    letter-spacing: 0.02em;
+    pointer-events: all;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    pointer-events: all;
+  }
+  .nav-links a {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold-light); }
+
+  /* ── ALBUM ART STRIP ── */
+  .album-strip {
+    background: var(--cream);
+    padding: 32px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .album-covers {
+    display: flex;
+    gap: 12px;
+  }
+
+  .album-cover-img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    box-shadow: 4px 4px 0 rgba(26,18,10,0.2);
+    transition: transform 0.3s ease;
+  }
+  .album-cover-img:hover { transform: rotate(-2deg) scale(1.05); }
+
+  .album-info {
+    max-width: 240px;
+  }
+
+  .album-info-label {
+    font-family: 'Special Elite', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .album-info-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .album-info-sub {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 12px;
+    color: var(--faded);
+    font-style: italic;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 400px) {
+    .songs-scroll { grid-template-columns: repeat(2, 1fr); }
+    .band-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Buck Irony</a>
+  <div class="nav-links">
+    <a href="#songs">Songs</a>
+    <a href="#band">Band</a>
+    <a href="#listen">Listen</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img 
+    class="hero-img"
+    src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/041b0780-1b0b-41e3-b915-eb812c58ccf8/Buck-Irony-Political-Folk-Music-Album-Cover.png"
+    alt="Buck Irony"
+  >
+  <div class="hero-vignette"></div>
+
+  <div class="hero-stamp">Rally<br>for<br>Truth<br>••Album••</div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">No One Owns The Truth &mdash; We All Share It</p>
+    <h1 class="hero-title">Buck<br><em>Irony</em></h1>
+    <p class="hero-subtitle">&amp; The Bucket of Truth</p>
+
+    <div class="hero-divider"><span>✦</span></div>
+
+    <p class="hero-tagline">Political folk music for the Middle 70%.<br>Twelve songs. One beat-up van. Zero spin.</p>
+
+    <div class="cta-group">
+      <a href="#songs" class="btn btn-primary">Hear the Songs</a>
+      <a href="#listen" class="btn btn-ghost">Stream Now</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <p>These songs weren't written to convince anyone. They came from listening — to conversations half-finished, to arguments that never really ended, to things people said quietly once the shouting stopped.</p>
+  <p class="manifesto-sig">— Buck Irony, somewhere past mile fifty-two</p>
+</section>
+
+<!-- ALBUM STRIP -->
+<div class="album-strip" id="listen">
+  <div class="album-covers">
+    <img class="album-cover-img"
+      src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/041b0780-1b0b-41e3-b915-eb812c58ccf8/Buck-Irony-Political-Folk-Music-Album-Cover.png"
+      alt="Album Front Cover">
+    <img class="album-cover-img"
+      src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/a662a5c2-d273-48df-a0cc-eaf73b6c366d/Buck-Irony-Political-Folk-Music-Album-Back-Cover.png"
+      alt="Album Back Cover">
+  </div>
+  <div class="album-info">
+    <span class="album-info-label">Debut Album</span>
+    <div class="album-info-title">Rally for Truth</div>
+    <div class="album-info-sub">12 tracks · Available everywhere</div>
+  </div>
+</div>
+
+<!-- STREAMING -->
+<div class="streaming-section">
+  <span class="streaming-label">Stream the full album</span>
+  <div class="streaming-links">
+    <a class="stream-btn" href="https://open.spotify.com/track/4zk1eZtGPk9mTAW4T37ZW0?si=94efe3c98c1144b9" target="_blank" rel="noopener">Spotify</a>
+    <a class="stream-btn" href="https://music.apple.com/us/song/truth-in-tow/1875421880" target="_blank" rel="noopener">Apple Music</a>
+    <a class="stream-btn" href="https://music.youtube.com/watch?v=lmvsjEWv0F4" target="_blank" rel="noopener">YouTube Music</a>
+    <a class="stream-btn" href="https://music.amazon.com/albums/B0GLX1FY6J" target="_blank" rel="noopener">Amazon Music</a>
+  </div>
+</div>
+
+<!-- SONGS -->
+<section class="songs-section" id="songs">
+  <div class="section-header">
+    <span class="section-label">Track List</span>
+    <h2 class="section-title">The Songs</h2>
+  </div>
+  <div class="ruled-line"><div class="ruled-dot"></div></div>
+
+  <div class="songs-scroll">
+
+    <!-- 1 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/7e00f272-9144-44ac-a15a-49e8ff1c8321/Buck-Irony-Truth-In-Tow-Song.jpg" alt="Truth in Tow" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">01</span>
+        <div class="song-name">Truth in Tow</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=lmvsjEWv0F4" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/4zk1eZtGPk9mTAW4T37ZW0" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/truth-in-tow/1875421880" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/10d65312-12a8-4e28-ac47-c4dda9031556/Political-Spin-Spin-Is-Sin-Folk-Song.jpg" alt="Spin is Sin" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">02</span>
+        <div class="song-name">Spin is Sin</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=i9bXmSzwTvw" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/5ERCZ3Y3RKBepnSbRCq2Ct" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/spin-is-sin/1875421884" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/38572372-eedf-4f1c-a3c5-c954d017f4be/Echo-Chamber-Chior-Folk-Song.jpg" alt="Echo Chamber Choir" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">03</span>
+        <div class="song-name">Echo Chamber Choir</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=R6jVPKxICY4" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/5PksZGk7rMxVX1il2Ej3bv" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/echo-chamber-choir/1875421886" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/7a427b15-f0e6-4d4c-9580-0b1f30ebb0cb/The-Political-Middle-Folk-Anthum-Song.png" alt="The Middle 70" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">04</span>
+        <div class="song-name">The Middle 70</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=R6jVPKxICY4" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/7DOoBP74tq3rXLnCR6TFW3" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/the-middle-70/1875421885" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/16fd5169-7948-4935-a7ab-5c4e8d2de420/patchwork-politics-citizens-united-protest-folk-music.png" alt="Patchwork Politics" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">05</span>
+        <div class="song-name">Patchwork Politics</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=i7CLmbrAKE4" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/2VcYFyTj6dOTznWArP7OQJ" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/patchwork-politics/1875421887" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/cfa6996d-2448-4224-9276-71b644197391/Epstien-Files-Folk-Music-Protest-Song.png" alt="The Silence You Keep" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">06</span>
+        <div class="song-name">The Silence You Keep</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=kmKm9pEl5aA" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/5hEUtshJ4Kdd0hpZGTlzaK" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/the-silence-you-keep/1875421888" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/08c9191e-4b3d-4c83-b1e3-7c980a41c029/Political-Folk-Music-Song-To-Wake-Up-to-the-lies.jpg" alt="Revelations and Revolutions" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">07</span>
+        <div class="song-name">Revelations &amp; Revolutions</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=0w5YPkOPhgo" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/5vYEb29HPLXrdiaChIO6xZ" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/revelations-and-revolutions/1875421889" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/62858cc8-ee04-4b12-813f-0280c6586ceb/Anti-Authoritarian-Folk-Song-The-Playbook.jpg" alt="The Playbook" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">08</span>
+        <div class="song-name">The Playbook</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=5Qft-8bLFOI" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/2fCgPi19ceimvPJkLN8CJt" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/the-playbook/1875421890" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/b1bc040b-1683-4961-b879-1ff831856b97/Politics-Broken-On-Purpose-To-Advantage-The-Wealthy-And-Powerful.jpg" alt="Broken on Purpose" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">09</span>
+        <div class="song-name">Broken on Purpose</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=KSPw9-mzXCI" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/75n9RsHLZd2aLCJrNf5y17" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/broken-on-purpose/1875421891" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/0a993051-a3ff-461f-bcf1-0aa1228937f6/The-Price-Of-Every-Promise-Inflation-Stealing-Our-Savings.png" alt="The Price of Every Promise" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">10</span>
+        <div class="song-name">The Price of Every Promise</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=ct6sXAyGmnQ" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/708HP4FLS6k0dk2gbMHiSW" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/the-price-of-every-promise/1875421892" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/819e3d2d-fe5b-4035-85cf-459e43a4a4ac/While-WE-Were-Fighting-Political-Folk-Song-Dividing-The-Country.png" alt="While We Were Fighting" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">11</span>
+        <div class="song-name">While We Were Fighting</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=rp5ug-ZrKxU" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/5K7La2z6rKxEChAnkLSBQu" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/while-we-were-fighting/1875421894" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="song-card" onclick="this.classList.toggle('active')">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/0c1d0ee4-6b81-4822-adfc-9eaa785f67ff/Buck-Irony-And-The-Bucket-Of-Truth-Band-Call-To-Action-Folk-Song.jpg" alt="Common Knowledge Blues" loading="lazy">
+      <div class="song-card-overlay">
+        <span class="song-num">12</span>
+        <div class="song-name">Common Knowledge Blues</div>
+        <div class="song-links">
+          <a class="song-link yt" href="https://music.youtube.com/watch?v=wksaFAu-VTk" target="_blank" rel="noopener">YouTube Music</a>
+          <a class="song-link sp" href="https://open.spotify.com/track/1UQlN7bUldsz2jTduILoDo" target="_blank" rel="noopener">Spotify</a>
+          <a class="song-link am" href="https://music.apple.com/us/song/common-knowledge-blues/1875421895" target="_blank" rel="noopener">Apple Music</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BAND -->
+<section class="band-section" id="band">
+  <div class="section-header">
+    <span class="section-label">Collected on the Way</span>
+    <h2 class="section-title" style="color:var(--cream)">The Band</h2>
+  </div>
+  <div class="ruled-line" style="padding-top:20px;">
+    <div class="ruled-dot" style="background:var(--gold-light)"></div>
+  </div>
+
+  <div class="band-grid">
+
+    <div class="band-card">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/2d4ae9fd-12d3-476c-885e-57219073f117/Buck-Irony.jpg" alt="Buck Irony" loading="lazy">
+      <div class="band-card-info">
+        <div class="band-member-name">Buck Irony</div>
+        <div class="band-member-role">Vocals &amp; Guitar</div>
+        <div class="band-member-bio">Didn't set out to start a band. Just kept moving long enough for one to happen.</div>
+      </div>
+    </div>
+
+    <div class="band-card">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/b22775f7-6b94-4589-b401-299ebf64ccb2/The-Fiddler-Bucket-Of-Truth-Band.jpg" alt="The Fiddler" loading="lazy">
+      <div class="band-card-info">
+        <div class="band-member-name">The Fiddler</div>
+        <div class="band-member-role">Fiddle &amp; Vocals</div>
+        <div class="band-member-bio">Never rushed the melody, never explained what it meant.</div>
+      </div>
+    </div>
+
+    <div class="band-card">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/1d43956e-b122-4a29-b2ac-357ab45ff82b/Reggie-The-Bucket-Of-Truth-Band.jpg" alt="Reggie" loading="lazy">
+      <div class="band-card-info">
+        <div class="band-member-name">Reggie</div>
+        <div class="band-member-role">Keys · Piano · Harp · Vocals</div>
+        <div class="band-member-bio">Filled the space without taking over. Never played the same thing twice.</div>
+      </div>
+    </div>
+
+    <div class="band-card">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/ade95bbe-b7ca-426c-b91e-ca1fae9fce96/Short-Wave-Sally-Bucket-Of-Truth-Band.jpg" alt="Shortwave Sally" loading="lazy">
+      <div class="band-card-info">
+        <div class="band-member-name">Shortwave Sally</div>
+        <div class="band-member-role">Bass · Vocals · Long Range Comms</div>
+        <div class="band-member-bio">Knew how to tune in when everything else sounded wrong.</div>
+      </div>
+    </div>
+
+    <div class="band-card">
+      <img src="https://images.squarespace-cdn.com/content/v1/69220c59f6cb4f5ae86a5959/9e9f91d1-dbe9-4d44-a2ab-2658c3e60b17/Big-Paw-Bucket-Of-Truth-Band.png" alt="Big Paw" loading="lazy">
+      <div class="band-card-info">
+        <div class="band-member-name">Big Paw</div>
+        <div class="band-member-role">Rhythm &amp; Timekeeper</div>
+        <div class="band-member-bio">Showed up early and stayed late. Never missed a beat. Ate a lot of tacos.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Buck Irony</div>
+  <div class="footer-tagline">No One Owns The Truth &mdash; We All Share It</div>
+  <div class="footer-links">
+    <a href="https://open.spotify.com/track/4zk1eZtGPk9mTAW4T37ZW0" target="_blank" rel="noopener">Spotify</a>
+    <a href="https://music.apple.com/us/song/truth-in-tow/1875421880" target="_blank" rel="noopener">Apple Music</a>
+    <a href="https://music.youtube.com/watch?v=lmvsjEWv0F4" target="_blank" rel="noopener">YouTube Music</a>
+    <a href="https://music.amazon.com/albums/B0GLX1FY6J" target="_blank" rel="noopener">Amazon Music</a>
+  </div>
+  <div class="footer-copy">&copy; Buck Irony &amp; The Bucket of Truth &mdash; Roll on, Rusty. Roll on.</div>
+</footer>
+
+<script>
+  // Close other song cards when one opens
+  document.querySelectorAll('.song-card').forEach(card => {
+    card.addEventListener('click', function() {
+      document.querySelectorAll('.song-card.active').forEach(other => {
+        if (other !== this) other.classList.remove('active');
+      });
+    });
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Staggered fade-in for song cards
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.song-card, .band-card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity 0.5s ease ${i * 0.05}s, transform 0.5s ease ${i * 0.05}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
