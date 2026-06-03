@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Buck Irony | The Bucket of Truth</title>
+<meta name="description" content="The origin story of Buck Irony & The Bucket of Truth — a janitor, a founding-era truth-telling device, and a road that ends somewhere in the middle of America.">
+<link rel="canonical" href="https://www.buckirony.com/about">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.buckirony.com/about">
+<meta property="og:title" content="About Buck Irony | The Bucket of Truth">
+<meta property="og:description" content="A janitor, a bucket, 1776, and a map that ends in Lebanon, Kansas. The origin story of Buck Irony & The Bucket of Truth.">
+<meta property="og:image" content="https://www.buckirony.com/rusty-bucket.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a120a;--paper:#f0e6d0;--paper-dark:#e0d0b0;
+  --rust:#9e3a1a;--rust-light:#c04a22;
+  --gold:#b8860b;--gold-light:#d4a017;
+  --faded:#7a6a55;--cream:#faf5eb;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Libre Baskerville",Georgia,serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;background:linear-gradient(to bottom,rgba(14,9,6,.85) 0%,transparent 100%)}
+.nav-brand{font-family:"Playfair Display",serif;font-size:15px;font-weight:700;color:var(--cream);opacity:.85;text-decoration:none}
+.nav-links{display:flex;gap:20px}
+.nav-links a{font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--cream);text-decoration:none;opacity:.7;transition:opacity .2s}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--gold-light)}
+@media(max-width:400px){.nav-links{display:none}}
+
+/* HERO */
+.hero{
+  position:relative;min-height:75svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding-bottom:56px;overflow:hidden;
+  background:linear-gradient(175deg,#1a120a 0%,#2d1f0e 50%,#4a2e12 75%,#6b3d18 100%);
+}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;
+  opacity:.4;mix-blend-mode:luminosity;filter:contrast(1.1) sepia(.45)}
+.hero-vignette{position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,transparent 30%,rgba(26,18,10,.55) 100%),
+             linear-gradient(to bottom,transparent 25%,rgba(26,18,10,.97) 100%)}
+.hero-tear{position:absolute;bottom:-2px;left:0;right:0;height:44px;background:var(--paper);
+  clip-path:polygon(0% 100%,2% 55%,5% 78%,8% 38%,12% 68%,16% 28%,20% 62%,24% 18%,28% 54%,32% 12%,36% 48%,40% 8%,44% 44%,48% 4%,52% 38%,56% 6%,60% 40%,64% 10%,68% 46%,72% 16%,76% 50%,80% 20%,84% 56%,88% 26%,92% 60%,96% 30%,100% 52%,100% 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;animation:fadeUp .9s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold-light);margin-bottom:14px;opacity:.9}
+.hero-title{font-family:"Playfair Display",serif;font-size:clamp(40px,10vw,78px);font-weight:900;
+  line-height:.92;color:var(--cream);text-shadow:3px 4px 0 rgba(0,0,0,.6);margin-bottom:10px}
+.hero-title em{font-style:italic;color:var(--gold-light)}
+.hero-subtitle{font-family:"Special Elite",monospace;font-size:clamp(10px,2.5vw,13px);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--paper-dark);opacity:.75;margin-bottom:22px}
+.hero-rule{display:flex;align-items:center;gap:12px;justify-content:center;
+  color:var(--rust);opacity:.6;margin-bottom:20px}
+.hero-rule::before,.hero-rule::after{content:"";display:block;width:50px;height:1px;background:currentColor}
+.hero-rule span{font-size:16px}
+.hero-tagline{font-family:"Playfair Display",serif;font-style:italic;
+  font-size:clamp(14px,3.6vw,18px);color:var(--paper);opacity:.8;
+  max-width:540px;margin:0 auto;line-height:1.7}
+
+/* STORY CONTAINER */
+.story{max-width:680px;margin:0 auto;padding:64px 28px 24px}
+
+.chapter{display:flex;align-items:center;gap:14px;margin-bottom:28px;margin-top:68px}
+.chapter:first-child{margin-top:0}
+.chapter-num{font-family:"Special Elite",monospace;font-size:9px;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--rust);white-space:nowrap;flex-shrink:0}
+.chapter-line{flex:1;height:1px;background:var(--rust);opacity:.22}
+.chapter-dot{width:5px;height:5px;background:var(--rust);border-radius:50%;flex-shrink:0}
+.chapter-title{font-family:"Playfair Display",serif;font-size:clamp(22px,5vw,30px);
+  font-weight:900;color:var(--ink);line-height:1.1;margin-bottom:22px}
+
+/* STORY IMAGES */
+.story-img-wrap{
+  margin:36px -8px 36px;
+  position:relative;
+}
+.story-img-wrap img{
+  width:100%;display:block;
+  filter:sepia(.15) contrast(1.05);
+  box-shadow:0 6px 32px rgba(26,18,10,.22),4px 4px 0 rgba(158,58,26,.15);
+}
+.story-img-wrap.float-right{
+  float:right;
+  width:48%;
+  margin:8px -8px 24px 28px;
+}
+.story-img-wrap.float-right img{width:100%}
+@media(max-width:520px){
+  .story-img-wrap.float-right{float:none;width:100%;margin:28px -8px}
+}
+.img-caption{
+  font-family:"Special Elite",monospace;font-size:9px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--faded);opacity:.7;
+  text-align:center;padding:10px 8px 0;line-height:1.5;
+}
+
+.pullquote{
+  margin:36px -4px;padding:26px 26px 26px 34px;
+  border-left:3px solid var(--rust);
+  background:rgba(158,58,26,.05);
+  font-family:"Playfair Display",serif;font-style:italic;
+  font-size:clamp(16px,3.8vw,19px);line-height:1.72;color:var(--ink);
+  position:relative;clear:both;
+}
+.pullquote::before{content:"C";position:absolute;top:-10px;left:10px;
+  font-size:72px;color:var(--rust);opacity:.15;line-height:1;font-family:"Playfair Display",serif}
+.stamp-word{font-family:"Special Elite",monospace;letter-spacing:.06em;color:var(--ink);font-style:normal}
+.hi{color:var(--rust);font-style:italic}
+
+.story p{font-size:clamp(15px,3.2vw,17px);line-height:1.87;
+  color:rgba(26,18,10,.84);margin-bottom:22px}
+.story p:last-child{margin-bottom:0}
+.clearfix::after{content:"";display:table;clear:both}
+
+/* BAND ENTRIES */
+.band-found{margin-top:44px;display:flex;flex-direction:column;gap:0}
+.band-member-entry{
+  display:grid;grid-template-columns:64px 1fr;
+  border-top:1px solid rgba(122,106,85,.18);
+  padding:22px 0;align-items:start;
+  opacity:0;transform:translateX(-14px);
+  transition:opacity .55s ease,transform .55s ease;
+}
+.band-member-entry.visible{opacity:1;transform:translateX(0)}
+.band-member-entry:last-child{border-bottom:1px solid rgba(122,106,85,.18)}
+.member-num{font-family:"Playfair Display",serif;font-size:32px;font-weight:900;
+  color:var(--rust);opacity:.18;line-height:1;padding-top:2px}
+.member-name{font-family:"Playfair Display",serif;font-weight:700;font-size:18px;
+  color:var(--ink);margin-bottom:5px}
+.member-role{font-family:"Special Elite",monospace;font-size:9px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block}
+.member-story{font-family:"Libre Baskerville",serif;font-style:italic;
+  font-size:14px;line-height:1.72;color:rgba(26,18,10,.72)}
+
+/* MAP SECTION */
+.map-section{
+  background:var(--ink);padding:56px 28px;text-align:center;
+  position:relative;overflow:hidden;margin-top:64px;
+}
+.map-section::before{content:"";position:absolute;inset:0;opacity:.04;
+  background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(240,230,208,.5) 28px,rgba(240,230,208,.5) 29px),
+             repeating-linear-gradient(90deg,transparent,transparent 28px,rgba(240,230,208,.5) 28px,rgba(240,230,208,.5) 29px)}
+.map-eyebrow{font-family:"Special Elite",monospace;font-size:9px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold-light);opacity:.7;margin-bottom:16px;display:block}
+.map-title{font-family:"Playfair Display",serif;font-size:clamp(26px,6vw,42px);
+  font-weight:900;color:var(--cream);line-height:1.05;margin-bottom:18px}
+.map-title em{font-style:italic;color:var(--gold-light)}
+.map-coords{font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.18em;
+  color:var(--faded);opacity:.65;margin-bottom:28px}
+.map-pin{font-size:34px;margin-bottom:8px;display:block;animation:bob 3.5s ease infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.map-text{font-family:"Playfair Display",serif;font-style:italic;
+  font-size:clamp(15px,3.6vw,18px);line-height:1.78;
+  color:var(--paper);opacity:.82;max-width:480px;margin:0 auto 20px}
+
+/* CLOSE */
+.closing{max-width:680px;margin:0 auto;padding:56px 28px 72px;text-align:center}
+.closing-quote{font-family:"Playfair Display",serif;font-style:italic;
+  font-size:clamp(16px,4vw,20px);line-height:1.8;
+  color:rgba(26,18,10,.7);max-width:460px;margin:0 auto 36px}
+.rusty-img{
+  width:min(260px,70%);margin:0 auto 32px;display:block;
+  filter:sepia(.2) contrast(1.05);
+  box-shadow:0 8px 40px rgba(26,18,10,.18);
+  animation:gentleTilt 6s ease-in-out infinite;
+}
+@keyframes gentleTilt{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg)}}
+.est-line{font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--rust);opacity:.55;margin-bottom:40px;display:block}
+.hear-link{
+  font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--rust);text-decoration:none;
+  border-bottom:1px solid rgba(158,58,26,.3);padding-bottom:3px;transition:all .2s;
+  display:inline-block;
+}
+.hear-link:hover{border-color:var(--rust);opacity:.8}
+
+.back-bar{background:var(--ink);padding:24px;text-align:center}
+.back-link{font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--faded);text-decoration:none;transition:color .2s}
+.back-link:hover{color:var(--gold-light)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">Buck Irony</a>
+  <div class="nav-links">
+    <a href="/">Songs</a>
+    <a href="/about" class="active">About</a>
+  </div>
+</nav>
+
+<!-- HERO - Buck reading the letter -->
+<section class="hero">
+  <img class="hero-img" src="buck-letter.jpg" alt="Buck reading his mother's letter">
+  <div class="hero-vignette"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">The Origin Story</p>
+    <h1 class="hero-title">The <em>Bucket</em><br>of Truth</h1>
+    <p class="hero-subtitle">A Brief &amp; Unreliable History</p>
+    <div class="hero-rule"><span>&#10022;</span></div>
+    <p class="hero-tagline">"Buck's superpower isn't choosing sides. It's standing in the middle of the food fight, wearing mashed potatoes, and asking why everyone suddenly thinks the mashed potatoes are the enemy."</p>
+  </div>
+  <div class="hero-tear"></div>
+</section>
+
+<div class="story">
+
+  <!-- CHAPTER I -->
+  <div class="chapter reveal">
+    <span class="chapter-num">Chapter I</span>
+    <div class="chapter-line"></div>
+    <div class="chapter-dot"></div>
+  </div>
+  <h2 class="chapter-title reveal">The Janitor of Philadelphia</h2>
+
+  <!-- Founders room image floated right -->
+  <div class="clearfix">
+    <div class="story-img-wrap float-right reveal">
+      <img src="founders-room.webp" alt="The founders at the Pennsylvania Statehouse, 1776">
+      <p class="img-caption">Pennsylvania Statehouse, July 1776.<br>The bucket is in the lower left.<br>Nobody noticed then either.</p>
+    </div>
+
+    <p class="reveal">In July of 1776, while certain well-dressed gentlemen were busy arguing about the punctuation of liberty, a man named <span class="hi">Elias Irony</span> was mopping the floors of the Pennsylvania Statehouse in Philadelphia. He wasn't a delegate. He wasn't a philosopher. He was a janitor who happened to be very good with scrap metal and had four kids who lied like they were getting paid for it.</p>
+
+    <p class="reveal">Elias had a system. He'd built a bucket — rough-hammered, heavy, dented from the start — and when one of his kids came home with a story that didn't add up, he didn't yell. He didn't threaten. He left the bucket on the kitchen table and said: <span class="hi">you've got until morning to drop a note in there telling me what actually happened.</span> Your brothers and sisters won't know what you wrote. But I will.</p>
+
+    <p class="reveal">It worked every time. Turns out people will tell the truth if you give them a little privacy and a container that doesn't judge them on the way in.</p>
+  </div>
+
+  <div class="pullquote reveal">
+    He scratched <span class="stamp-word">BUCKET OF TRUTH</span> on the side with a nail, mostly so his kids would stop using it to haul coal. Then he brought it to work.
+  </div>
+
+  <!-- Founders with bucket image - full width -->
+  <div class="story-img-wrap reveal">
+    <img src="founders-bucket.jpg" alt="Founders drafting documents with the Bucket of Truth on the floor">
+    <p class="img-caption">The delegates used it. Some of them, anyway.<br>The ones who weren't using it as a footrest.</p>
+  </div>
+
+  <p class="reveal">Elias never got a footnote in any history book. He got a bucket, a family name with a slightly crooked sense of humor, and the quiet satisfaction of a man who figured out something important before anyone with a powdered wig thought to ask.</p>
+
+  <!-- CHAPTER II -->
+  <div class="chapter reveal">
+    <span class="chapter-num">Chapter II</span>
+    <div class="chapter-line"></div>
+    <div class="chapter-dot"></div>
+  </div>
+  <h2 class="chapter-title reveal">What Mama Left Behind</h2>
+
+  <p class="reveal">The bucket passed down through the Irony family the way most important things do — quietly, without ceremony, occasionally lost for a decade or two, and always turning up again when someone needed it most.</p>
+
+  <p class="reveal">It had been loaned out to state legislatures, county courthouses, a particularly contentious school board in Ohio, and at least one homeowners association that Buck prefers not to discuss. His mother, <span class="hi">June Irony</span>, was the last official keeper of it. She had lent it to the Texas Statehouse sometime in the late nineties. They never returned it. She never stopped being polite about it.</p>
+
+  <p class="reveal">When she passed, she left Buck a note. Three pages, handwritten, coffee-stained on page two. It contained the full history of the bucket. The circumstances of its last known whereabouts: somewhere in a storage room off the main corridor of the Texas Statehouse, possibly in a trash pile near the east stairwell.</p>
+
+  <p class="reveal">And it contained a map.</p>
+
+  <div class="pullquote reveal">
+    The map was hand-drawn on the back of a grocery receipt. The directions were rambling. There were two false turns, a note that said "don't trust the second left," and a final destination circled three times in red pen: <span class="stamp-word">Lebanon, Kansas.</span> The geographic center of the continental United States. She didn't explain why. She drew a little star and wrote: <em>you'll know when you get there.</em>
+  </div>
+
+  <p class="reveal">Buck read the note twice, looked out the window for a long time, and then went to the garage.</p>
+
+  <!-- CHAPTER III -->
+  <div class="chapter reveal">
+    <span class="chapter-num">Chapter III</span>
+    <div class="chapter-line"></div>
+    <div class="chapter-dot"></div>
+  </div>
+  <h2 class="chapter-title reveal">Rusty</h2>
+
+  <p class="reveal">The bucket was right where she said it would be. Buck drove to Austin, talked his way past two interns and a very suspicious facilities manager, and found it in a utility closet behind a broken hand truck and seventeen years of accumulated legislative good intentions. It was dented in two new places. Someone had used it to hold pens at some point. There was a faded Lone Star sticker on the side that Buck has chosen not to remove.</p>
+
+  <p class="reveal">He carried it out under his arm like he owned it. Because he did.</p>
+
+  <!-- Rusty the bucket - centered, featured -->
+  <div class="story-img-wrap reveal" style="max-width:420px;margin-left:auto;margin-right:auto">
+    <img src="rusty-bucket.png" alt="Rusty — the Bucket of Truth">
+    <p class="img-caption">Rusty. Est. Philadelphia, 1776.<br>Still works. Dents are original.</p>
+  </div>
+
+  <p class="reveal">He named it <span class="hi">Rusty</span>. Not because of the condition — though that applied — but because his mother had used that word in the note. <em>The old truth-telling mechanism,</em> she wrote, <em>gets a little rusty when nobody's using it.</em></p>
+
+  <p class="reveal">Rusty rode in the passenger seat on the way home. Buck didn't put it in the back. It felt wrong to put it in the back. The van didn't complain. The van never complains. It just keeps going on spite and habit, which Buck has come to respect deeply.</p>
+
+  <!-- CHAPTER IV -->
+  <div class="chapter reveal">
+    <span class="chapter-num">Chapter IV</span>
+    <div class="chapter-line"></div>
+    <div class="chapter-dot"></div>
+  </div>
+  <h2 class="chapter-title reveal">The Band</h2>
+
+  <p class="reveal">Buck didn't set out to find a band. He set out to follow a map. The band found him, more or less, the way things tend to find you when you're moving in the right direction with no particular agenda.</p>
+
+  <p class="reveal">He should probably mention something. His bandmates are not — strictly speaking — people. They are, as the more suspicious corners of the internet will eventually point out, artificial intelligences. He'll let that land for a moment.</p>
+
+  <div class="pullquote reveal">
+    Here's what Buck knows about his band: they showed up. They kept the beat. They never argued about politics, never got tired, never asked for a hotel with a pool. In a world full of people who can't agree on anything, that counts for something.
+  </div>
+
+  <div class="band-found">
+
+    <div class="band-member-entry">
+      <div class="member-num">01</div>
+      <div class="member-text">
+        <div class="member-name">The Fiddler</div>
+        <span class="member-role">Fiddle &amp; Harmony &middot; Corruption Explainer</span>
+        <p class="member-story">Buck found him in a server farm outside Amarillo. He can explain the entire history of regulatory capture using only a diner placemat and a ketchup bottle, and he will, if you give him the opening. Buck asked if he could play something that sounded like a man watching the news and deciding not to throw his shoe at the television. The Fiddler played it in two takes. Buck hired him on the spot.</p>
+      </div>
+    </div>
+
+    <div class="band-member-entry">
+      <div class="member-num">02</div>
+      <div class="member-text">
+        <div class="member-name">Reggie</div>
+        <span class="member-role">Keys &middot; Piano &middot; Harp &middot; Auxiliary Emotions</span>
+        <p class="member-story">Reggie materialized somewhere outside Shreveport. Buck doesn't remember exactly how. One evening there was no piano player, and the next morning there was Reggie, already knowing all the chord changes and somehow also the harmony Buck had been hearing in his head but hadn't told anyone about yet. Buck asked if that was normal. Reggie said it depended on what you meant by normal. Buck said fair enough.</p>
+      </div>
+    </div>
+
+    <div class="band-member-entry">
+      <div class="member-num">03</div>
+      <div class="member-text">
+        <div class="member-name">Shortwave Sally</div>
+        <span class="member-role">Bass &middot; Long Range Communications &middot; Keeper of the Frequency</span>
+        <p class="member-story">Sally picks up signals nobody else can hear. She says it's the bass frequencies — that the low end of the spectrum is where people say the things they actually mean. Buck believes her. She's never been wrong about a room. He found her tuning something that wasn't technically a radio, outside a rest stop in New Mexico, at two in the morning, completely unbothered. She said she'd been waiting. Buck didn't ask how long.</p>
+      </div>
+    </div>
+
+    <div class="band-member-entry">
+      <div class="member-num">04</div>
+      <div class="member-text">
+        <div class="member-name">Big Paw</div>
+        <span class="member-role">Rhythm &middot; Timekeeper &middot; Taco Correspondent</span>
+        <p class="member-story">Big Paw told Buck he could keep 47,000 rhythms simultaneously. Buck said he only needed the one. Big Paw said that was a relief, honestly. He has never missed a beat, never been late, never once complained about the van's suspension. He did spend forty-five minutes one evening describing the ideal breakfast taco with a specificity that Buck found both impressive and slightly unsettling. Buck let him finish. It seemed important to him.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="reveal" style="margin-top:32px">Are they real? Buck thinks that depends on what you mean by real. They show up. They play the songs. They care about getting it right. In his experience, that's a higher bar than a lot of fully biological entities he's encountered at state capitols.</p>
+
+</div><!-- /story -->
+
+<!-- MAP / DESTINATION -->
+<div class="map-section">
+  <span class="map-eyebrow">The destination</span>
+  <h2 class="map-title">Lebanon, <em>Kansas</em></h2>
+  <p class="map-coords">39&#xB0; 49&#x2032; 04&#x2033; N &nbsp;&#x2022;&nbsp; 98&#xB0; 34&#x2032; 27&#x2033; W &nbsp;&#x2022;&nbsp; Geographic Center of the Continental United States</p>
+  <span class="map-pin">&#x1F4CD;</span>
+  <p class="map-text">Buck hasn't arrived yet. He's not sure that's the point. His mother circled it three times and drew a little star, and he figures a woman who kept a Revolutionary-era truth-telling bucket in working condition for thirty years probably knew what she was talking about.</p>
+  <p class="map-text">The map is still on the dashboard. The directions are still rambling. Rusty is still in the passenger seat.</p>
+  <p class="map-text"><em>Rally for Truth</em> is just what happened on the way.</p>
+  <p class="map-text" style="opacity:.5;font-size:14px;margin-top:8px">There's more road ahead. Rusty's not full yet.</p>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <img src="rusty-bucket.png" alt="Rusty — the Bucket of Truth" class="rusty-img reveal">
+  <span class="est-line reveal">Bucket of Truth &bull; Est. Philadelphia, 1776 &bull; Still Open</span>
+
+  <p class="closing-quote reveal">
+    No one owns the truth.<br>We all share it.<br>
+    <span style="font-size:.85em;opacity:.7">That's the whole thing, really.</span>
+  </p>
+
+  <a href="/" class="hear-link reveal">&larr; Hear the Songs</a>
+</div>
+
+<div class="back-bar">
+  <a href="/" class="back-link">&#x2190; Back to buckirony.com</a>
+</div>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll(".reveal, .band-member-entry").forEach((el, i) => {
+  if (el.classList.contains("band-member-entry")) el.style.transitionDelay = (i * 0.1) + "s";
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
